@@ -10,6 +10,7 @@ import {
   mdiFileMultiple,
   mdiFormatListBulletedTriangle,
   mdiHelpCircleOutline,
+  mdiHome,
   mdiMagnify,
   mdiPencil,
   mdiPlus,
@@ -499,32 +500,23 @@ class HUIRoot extends KeyboardShortcutMixin(LitElement) {
       ${views.map((view, index) => {
         const icon_and_title =
           view.show_icon_and_title && view.icon && view.title;
-        const icon_only = view.icon && !icon_and_title;
-        const title_only = !icon_only && !icon_and_title;
+        const icon_only = !icon_and_title;
         const current = this._curView === index;
         const hidden =
           !this._editMode &&
           !current &&
           (view.subview || _isTabHiddenForUser(view));
+        // Views without their own icon fall back to a simple home icon so
+        // that every view tab shows an icon like the others.
         const tabContent = html`
-          ${
-            icon_only || icon_and_title
-              ? html`<ha-icon
-                  class=${classMap({
-                    "child-view-icon": Boolean(view.subview),
-                  })}
-                  title=${ifDefined(view.title)}
-                  .icon=${view.icon}
-                ></ha-icon>`
-              : nothing
-          }
+          <ha-icon
+            class=${classMap({
+              "child-view-icon": Boolean(view.subview),
+            })}
+            title=${ifDefined(view.title)}
+            .icon=${view.icon || mdiHome}
+          ></ha-icon>
           ${icon_and_title ? view.title : nothing}
-          ${
-            title_only
-              ? view.title ||
-                this.hass.localize("ui.panel.lovelace.views.unnamed_view")
-              : nothing
-          }
         `;
         return html`
           <ha-tab-group-tab
