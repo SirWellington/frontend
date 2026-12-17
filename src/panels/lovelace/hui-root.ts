@@ -10,7 +10,6 @@ import {
   mdiFileMultiple,
   mdiFormatListBulletedTriangle,
   mdiHelpCircleOutline,
-  mdiHome,
   mdiMagnify,
   mdiPencil,
   mdiPlus,
@@ -514,7 +513,7 @@ class HUIRoot extends KeyboardShortcutMixin(LitElement) {
               "child-view-icon": Boolean(view.subview),
             })}
             title=${ifDefined(view.title)}
-            .icon=${view.icon || mdiHome}
+            .icon=${view.icon || "mdi:home"}
           ></ha-icon>
           ${icon_and_title ? view.title : nothing}
         `;
